@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>🛒 My Cart</h1>
+
+{% if products %}
+
+{% for product in products %}
+
+<div class="product-card">
+
+    <img src="{{ product.image.url }}">
+
+    <h3>{{ product.name }}</h3>
+
+    <h2>₹{{ product.price }}</h2>
+
+    <a href="/remove-from-cart/{{ product.id }}/">
+
+        <button>Remove</button>
+
+    </a>
+
+</div>
+
+{% endfor %}
+
+<br>
+
+<h2>Total : ₹{{ total }}</h2>
+
+<a href="/checkout/">
+
+<button>
+
+Proceed to Checkout
+
+</button>
+
+</a>
+
+{% else %}
+
+<h2>Your Cart is Empty 😔</h2>
+
+<a href="/products/">
+
+<button>Continue Shopping</button>
+
+</a>
+
+{% endif %}
+
+{% endblock %}

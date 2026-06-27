@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="product-detail">
+
+    <img src="{{ product.image.url }}">
+
+    <div class="product-info">
+
+        <h1>{{ product.name }}</h1>
+
+        <p>⭐⭐⭐⭐⭐ {{ product.rating }}</p>
+
+        <div class="product-price">
+
+            ₹{{ product.price }}
+
+        </div>
+
+        <p>{{ product.description }}</p>
+
+        <br>
+
+        <p><strong>Category:</strong> {{ product.category.name }}</p>
+
+        <p style="color:green;"><strong>✔ In Stock</strong></p>
+
+        <div class="buy-buttons">
+
+            <a href="/add-to-cart/{{ product.id }}/">
+
+                <button>Add To Cart</button>
+
+            </a>
+
+            <a href="/products/">
+
+                <button>Back</button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

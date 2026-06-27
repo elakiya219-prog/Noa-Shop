@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Our Products</h2>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Products..."
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<br>
+
+<div class="products-container">
+
+{% for product in products %}
+
+<div class="product-card">
+
+    <span class="category-badge">
+        {{ product.category.name }}
+    </span>
+
+    <img src="{{ product.image.url }}">
+
+    <h3>{{ product.name }}</h3>
+
+    <div class="rating">
+
+⭐⭐⭐⭐⭐ {{ product.rating }}
+
+</div>
+
+    <p class="price">
+
+        ₹{{ product.price }}
+
+    </p>
+
+    <p class="stock">
+
+        ✔ In Stock
+
+    </p>
+
+    <div class="buttons">
+
+        <a href="/product/{{ product.id }}/">
+            <button>View</button>
+        </a>
+
+        <a href="/add-to-cart/{{ product.id }}/">
+            <button>Add To Cart</button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

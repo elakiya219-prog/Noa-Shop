@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<section class="hero">
+
+
+
+    <div class="hero-left">
+
+
+
+        <h1>Discover Amazing Products</h1>
+
+
+
+        <p>
+
+    Experience premium online shopping with
+    the latest mobiles, laptops, accessories,
+    gadgets and much more — all in one place.
+
+</p>
+
+
+
+        <a href="/products/" class="shop-btn">
+
+
+
+            Shop Now
+
+
+
+        </a>
+        <a href="/products/" class="explore-btn">
+
+    Explore
+
+</a>
+
+
+
+    </div>
+
+
+
+    <div class="hero-right">
+
+
+
+        <img src="{% static 'images/hero.jpg' %}">
+
+    </div>
+
+
+
+</section>
+
+
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nova Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+
+        🛍 Nova<span>Shop</span>
+
+    </div>
+
+    <form action="/products/" method="GET" class="search-box">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+        >
+
+        <button type="submit">
+
+            🔍
+
+        </button>
+
+    </form>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/products/">Products</a>
+
+        <a href="/cart/">Cart ({{ cart_count }})</a>
+
+        {% if user.is_authenticated %}
+
+<span class="welcome-user">
+
+👤 {{ user.username }}
+
+</span>
+
+<form action="/accounts/logout/" method="POST" style="display:inline;">
+
+    {% csrf_token %}
+
+    <button type="submit" class="logout-btn">
+
+        Logout
+
+    </button>
+
+</form>
+
+{% else %}
+
+<a href="/accounts/login/">
+
+Login
+
+</a>
+
+{% endif %}
+
+    </div>
+
+</div>
+
+<br>
+
+{% block content %}
+{% endblock %}
+<footer class="footer">
+
+    <h2>🛍 Nova<span>Shop</span></h2>
+
+    <p>Premium Shopping Experience</p>
+
+    <div class="footer-links">
+
+        <a href="/">Home</a>
+
+        <a href="/products/">Products</a>
+
+        <a href="/categories/">Categories</a>
+
+        <a href="/cart/">Cart</a>
+
+    </div>
+
+    <div class="footer-social">
+
+        <a href="#">Instagram</a>
+
+        <a href="#">LinkedIn</a>
+
+        <a href="#">GitHub</a>
+
+    </div>
+
+    <p class="copyright">
+
+        © 2026 NovaShop. All Rights Reserved.
+
+    </p>
+
+</footer>
+</body>
+</html>
